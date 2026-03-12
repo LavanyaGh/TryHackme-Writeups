@@ -1,0 +1,28 @@
+# 🥒 Pickle Rick - TryHackMe Write-up
+**Date:** March 2026
+**Difficulty:** Easy
+**Concepts:** Web Enumeration, Information Disclosure, Command Injection
+
+---
+
+## 🔍 1. Reconnaissance (Enumeration)
+I started by scanning the target to find open ports and hidden directories.
+* **Tool:** `gobuster`
+* **Discovery:** I found `/assets` and `robots.txt`.
+
+## 📂 2. Discovery (The "Hunter" Phase)
+I investigated the files found during reconnaissance:
+1. **robots.txt:** Contained a string that looked like a password: `Wubbalubba...`
+2. **Page Source:** While inspecting `index.html`, I found a hidden comment revealing the username: `R1ckRul3s`.
+
+## 🔓 3. Initial Access
+Using the discovered credentials, I navigated to `/login.php` and successfully logged into the "Command Panel."
+
+## 💻 4. Exploitation (Command Injection)
+The Command Panel allowed for Linux command execution.
+* **Challenge:** The `cat` command was filtered/blocked.
+* **Bypass:** I used the `less` command to read the ingredients files.
+    * *Command:* `less Sup3rS3cr3tPickl3Ingr3di3nt.txt`
+
+## 🏆 5. Conclusion
+Captured all three ingredients. This room highlighted the importance of checking for **information disclosure** in comments and **improperly secured sensitive files** like `robots.txt`.
